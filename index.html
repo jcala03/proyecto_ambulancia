@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trauma-Link - Triage Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>TRAUMA-LINK</h1>
+            <div class="header-icons">
+                <span class="icon-user">U</span>
+                <span class="icon-settings">S</span>
+                <span class="icon-stats">A</span>
+            </div>
+        </div>
+
+        <!-- Patient Info -->
+        <div class="patient-info">
+            <div class="info-row">
+                <span class="icon-patient">Paciente: <strong>Juan Pérez</strong></span>
+                <span class="icon-date">Fecha: 15/11/2024</span>
+            </div>
+            <div class="info-row">
+                <span class="icon-id">ID: <strong>TRM001</strong></span>
+                <span class="icon-time">Hora: 14:30</span>
+            </div>
+        </div>
+
+        <!-- Human Body -->
+        <div class="human-body">
+            <div class="body-silhouette">
+                <div class="body-part head" data-part="head" onclick="selectBodyPart('head')">
+                    <div class="severity-color critical"></div>
+                </div>
+                <div class="body-part chest" data-part="chest" onclick="selectBodyPart('chest')">
+                    <div class="severity-color moderate"></div>
+                </div>
+                <div class="body-part abdomen" data-part="abdomen" onclick="selectBodyPart('abdomen')">
+                    <div class="severity-color suspected"></div>
+                </div>
+                <div class="body-part arm-left" data-part="arm-left" onclick="selectBodyPart('arm-left')">
+                    <div class="severity-color moderate"></div>
+                </div>
+                <div class="body-part arm-right" data-part="arm-right" onclick="selectBodyPart('arm-right')">
+                    <div class="severity-color suspected"></div>
+                </div>
+                <div class="body-part leg-left" data-part="leg-left" onclick="selectBodyPart('leg-left')">
+                    <div class="severity-color mild"></div>
+                </div>
+                <div class="body-part leg-right" data-part="leg-right" onclick="selectBodyPart('leg-right')">
+                    <div class="severity-color critical"></div>
+                </div>
+            </div>
+
+            <!-- Severity Legend -->
+            <div class="severity-legend">
+                <div class="severity-item">
+                    <div class="severity-color critical"></div>
+                    <span>CRITICO</span>
+                </div>
+                <div class="severity-item">
+                    <div class="severity-color moderate"></div>
+                    <span>MODERADO</span>
+                </div>
+                <div class="severity-item">
+                    <div class="severity-color mild"></div>
+                    <span>LEVE</span>
+                </div>
+                <div class="severity-item">
+                    <div class="severity-color suspected"></div>
+                    <span>SOSPECHA</span>
+                </div>
+            </div>
+
+            <!-- Injuries List -->
+            <div class="injuries-list">
+                <h3>LESIONES REGISTRADAS:</h3>
+                <div class="injury-item">
+                    <div class="injury-info">
+                        <div class="injury-severity critical"></div>
+                        <span>Cabeza - Trauma craneal</span>
+                    </div>
+                    <span class="severity-label critical">CRITICO</span>
+                </div>
+                <div class="injury-item">
+                    <div class="injury-info">
+                        <div class="injury-severity moderate"></div>
+                        <span>Torax - Contusion</span>
+                    </div>
+                    <span class="severity-label moderate">MODERADO</span>
+                </div>
+                <div class="injury-item">
+                    <div class="injury-info">
+                        <div class="injury-severity moderate"></div>
+                        <span>Hombro izq - Dolor</span>
+                    </div>
+                    <span class="severity-label moderate">MODERADO</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showInjuryModal()">
+                    <span class="btn-icon">+</span>
+                    AÑADIR LESION
+                </button>
+                <button class="btn btn-secondary" onclick="showNotesModal()">
+                    <span class="btn-icon">N</span>
+                    NOTAS MEDICAS
+                </button>
+                <button class="btn btn-success" onclick="showVitalsModal()">
+                    <span class="btn-icon">V</span>
+                    SIGNOS VITALES
+                </button>
+                <button class="btn btn-danger" onclick="showSendModal()">
+                    <span class="btn-icon">A</span>
+                    ENVIAR AL HOSPITAL
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">T</span>
+                <span>TRIAGE</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">S</span>
+                <span>SIGNOS</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">M</span>
+                <span>MEDICACION</span>
+            </div>
+            <div class="nav-item">
+                <span class="nav-icon">C</span>
+                <span>CONEXION</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Injury Modal -->
+    <div class="modal" id="injuryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>REGISTRAR LESION</h2>
+                <span class="close-btn" onclick="closeModal('injuryModal')">X</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>ZONA SELECCIONADA:</label>
+                    <div class="form-control" id="selectedBodyPart">Cabeza</div>
+                </div>
+
+                <div class="severity-options">
+                    <div class="severity-option" onclick="selectSeverity('critical')">
+                        <div class="option-header">
+                            <div class="severity-color critical"></div>
+                            <strong>CRITICO</strong>
+                        </div>
+                        <div class="option-description">
+                            Fractura expuesta<br>Hemorragia activa
+                        </div>
+                    </div>
+                    <div class="severity-option" onclick="selectSeverity('moderate')">
+                        <div class="option-header">
+                            <div class="severity-color moderate"></div>
+                            <strong>MODERADO</strong>
+                        </div>
+                        <div class="option-description">
+                            Contusion grave<br>Esguince
+                        </div>
+                    </div>
+                    <div class="severity-option" onclick="selectSeverity('mild')">
+                        <div class="option-header">
+                            <div class="severity-color mild"></div>
+                            <strong>LEVE</strong>
+                        </div>
+                        <div class="option-description">
+                            Abrasion<br>Dolor leve
+                        </div>
+                    </div>
+                    <div class="severity-option" onclick="selectSeverity('suspected')">
+                        <div class="option-header">
+                            <div class="severity-color suspected"></div>
+                            <strong>SOSPECHA</strong>
+                        </div>
+                        <div class="option-description">
+                            Evaluacion<br>pendiente
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>TIPO DE LESION:</label>
+                    <select class="form-control" id="injuryType">
+                        <option>Fractura expuesta</option>
+                        <option>Contusion</option>
+                        <option>Laceracion</option>
+                        <option>Quemadura</option>
+                        <option>Herida punzante</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>DESCRIPCION:</label>
+                    <textarea class="form-control" id="injuryDescription" placeholder="Describa la lesion..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>TRATAMIENTO INICIAL:</label>
+                    <textarea class="form-control" id="injuryTreatment" placeholder="Tratamiento aplicado..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>ADJUNTAR FOTO:</label>
+                    <div class="photo-buttons">
+                        <button class="btn btn-secondary">CAPTURAR</button>
+                        <button class="btn btn-secondary">GALERIA</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('injuryModal')">CANCELAR</button>
+                <button class="btn btn-primary" onclick="saveInjury()">GUARDAR LESION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send to Hospital Modal -->
+    <div class="modal" id="sendModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ENVIAR ALERTA AL HOSPITAL</h2>
+                <span class="close-btn" onclick="closeModal('sendModal')">X</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>HOSPITAL DESTINO:</label>
+                    <select class="form-control">
+                        <option>Hospital General Universitario</option>
+                        <option>Centro Medico Regional</option>
+                        <option>Clinica de Trauma</option>
+                    </select>
+                </div>
+
+                <div class="summary-box">
+                    <h4>RESUMEN DEL PACIENTE</h4>
+                    <p>• TRIAGE: <strong>ROJO (Critico)</strong></p>
+                    <p>• Paciente: <strong>45 años, masculino</strong></p>
+                    <p>• Incidente: <strong>Accidente vehicular</strong></p>
+                    <p>• ETA: <strong>12 minutos</strong></p>
+                </div>
+
+                <div class="injuries-box">
+                    <h4>LESIONES PRINCIPALES</h4>
+                    <p class="critical-item">Trauma craneoencefalico</p>
+                    <p class="moderate-item">Contusion toracica</p>
+                    <p class="critical-item">Fractura expuesta femur derecho</p>
+                </div>
+
+                <div class="form-group">
+                    <label>RECURSOS REQUERIDOS:</label>
+                    <div class="resources-grid">
+                        <label><input type="checkbox" checked> Neurocirugia</label>
+                        <label><input type="checkbox" checked> Ortopedia</label>
+                        <label><input type="checkbox"> Cardiologia</label>
+                        <label><input type="checkbox" checked> Rayos X</label>
+                        <label><input type="checkbox" checked> TAC</label>
+                        <label><input type="checkbox" checked> Quirofano</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>NOTAS ADICIONALES:</label>
+                    <textarea class="form-control" placeholder="Notas para el hospital..."></textarea>
+                </div>
+
+                <div class="connection-status">
+                    <strong>ESTADO CONEXION:</strong> CONECTADO - Latencia: 120ms
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('sendModal')">VOLVER</button>
+                <button class="btn btn-danger" onclick="sendToHospital()">ENVIAR ALERTA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
